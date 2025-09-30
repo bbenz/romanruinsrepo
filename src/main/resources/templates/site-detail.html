@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${site.name + ' - Tunisia Roman Ruins'}">Site - Tunisia Roman Ruins</title>
+    <meta name="description" th:content="${site.description}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/site-detail.css}">
+    <link rel="stylesheet" th:href="@{/css/animations.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation (same as layout) -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a th:href="@{/}" class="logo">
+                        <span class="logo-icon">🏛️</span>
+                        <span class="logo-text">Tunisia Roman Ruins</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Sites <span class="arrow">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a th:href="@{/site/carthage}">Carthage</a></li>
+                            <li><a th:href="@{/site/dougga}">Dougga</a></li>
+                            <li><a th:href="@{/site/eldjem}">El Djem</a></li>
+                            <li><a th:href="@{/site/bullaregia}">Bulla Regia</a></li>
+                            <li><a th:href="@{/site/chemtou}">Chemtou</a></li>
+                            <li><a th:href="@{/site/thurbomajus}">Thuburbo Majus</a></li>
+                            <li><a th:href="@{/site/sbeitla}">Sbeitla</a></li>
+                            <li><a th:href="@{/site/makthar}">Makthar</a></li>
+                            <li><a th:href="@{/site/uthina}">Uthina</a></li>
+                            <li><a th:href="@{/site/utica}">Utica</a></li>
+                            <li><a th:href="@{/site/hadrumetum}">Hadrumetum</a></li>
+                            <li><a th:href="@{/site/gigthis}">Gigthis</a></li>
+                        </ul>
+                    </li>
+                    <li><a th:href="@{/timeline}">Timeline</a></li>
+                    <li><a th:href="@{/about}">About</a></li>
+                    <li><a th:href="@{/attribution}">Attribution</a></li>
+                </ul>
+                <div class="search-box">
+                    <form th:action="@{/sites/search}" method="get">
+                        <input type="search" name="q" placeholder="Search sites...">
+                        <button type="submit">🔍</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a th:href="@{/}">Home</a> <span>/</span> <span th:text="${site.name}">Site</span>
+        </div>
+    </div>
+
+    <!-- Site Hero -->
+    <section class="site-hero">
+        <div class="site-hero-image" th:style="'background-image: url(' + ${site.imageUrls[0]} + ')'">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="site-hero-content fade-in">
+                <h1 class="site-title" th:text="${site.name}">Site Name</h1>
+                <p class="site-ancient-name">Ancient Name: <span th:text="${site.ancientName}">Ancient Name</span></p>
+                <span th:if="${site.unescoSite}" class="unesco-badge-large">
+                    🌟 UNESCO World Heritage Site (<span th:text="${site.unescoYear}">Year</span>)
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Site Content -->
+    <main class="site-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Main Content -->
+                <div class="main-column">
+                    <!-- Overview -->
+                    <section class="content-section fade-in-up">
+                        <h2>Overview</h2>
+                        <p class="lead" th:text="${site.description}">Description</p>
+                    </section>
+
+                    <!-- History -->
+                    <section class="content-section fade-in-up">
+                        <h2>History</h2>
+                        <p th:text="${site.detailedHistory}">Detailed history</p>
+                    </section>
+
+                    <!-- Notable Features -->
+                    <section class="content-section fade-in-up">
+                        <h2>Notable Features</h2>
+                        <ul class="features-list">
+                            <li th:each="feature : ${site.notableFeatures}" th:text="${feature}">Feature</li>
+                        </ul>
+                    </section>
+
+                    <!-- Image Gallery -->
+                    <section class="content-section fade-in-up">
+                        <h2>Gallery</h2>
+                        <div class="image-gallery">
+                            <div th:each="imageUrl, iterStat : ${site.imageUrls}" class="gallery-item">
+                                <img th:src="${imageUrl}" 
+                                     th:alt="${site.name + ' - Image ' + (iterStat.index + 1)}" 
+                                     class="gallery-image"
+                                     loading="lazy">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Attribution -->
+                    <section class="content-section fade-in-up">
+                        <h3>Image Attribution</h3>
+                        <div class="image-attributions">
+                            <div th:each="attr : ${site.imageAttributions}" class="attribution-item">
+                                <p><strong>Image:</strong> <span th:text="${attr.title}">Title</span></p>
+                                <p><strong>Author:</strong> <span th:text="${attr.author}">Author</span></p>
+                                <p><strong>License:</strong> <span th:text="${attr.license}">License</span></p>
+                                <p><strong>Source:</strong> <a th:href="${attr.sourceUrl}" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- Quick Info -->
+                    <div class="info-box fade-in-up">
+                        <h3>Quick Information</h3>
+                        <div class="info-item">
+                            <strong>Location:</strong>
+                            <span th:text="${site.modernLocation}">Location</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Period:</strong>
+                            <span th:text="${site.period.displayName}">Period</span>
+                            <br><small th:text="${site.period.dateRange}">Date Range</small>
+                        </div>
+                        <div class="info-item">
+                            <strong>Province:</strong>
+                            <span th:text="${site.province.displayName}">Province</span>
+                        </div>
+                        <div class="info-item" th:if="${site.unescoSite}">
+                            <strong>UNESCO Status:</strong>
+                            <span>World Heritage Site</span>
+                            <br><small>Designated in <span th:text="${site.unescoYear}">Year</span></small>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="info-box fade-in-up">
+                        <h3>Location</h3>
+                        <div class="map-placeholder">
+                            <p>📍 <span th:text="${site.modernLocation}">Location</span></p>
+                            <p class="coordinates">
+                                Coordinates: <span th:text="${site.latitude}">0</span>°N, 
+                                <span th:text="${site.longitude}">0</span>°E
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Related Sites -->
+                    <div class="info-box fade-in-up" th:if="${relatedSites != null && !relatedSites.isEmpty()}">
+                        <h3>Related Sites</h3>
+                        <p class="related-subtitle">Other sites in <span th:text="${site.province.displayName}">Province</span></p>
+                        <div class="related-sites">
+                            <a th:each="related : ${relatedSites}" 
+                               th:href="@{/site/{id}(id=${related.id})}" 
+                               class="related-site-link">
+                                <div class="related-site-thumb">
+                                    <img th:src="${related.imageUrls[0]}" 
+                                         th:alt="${related.name}" 
+                                         loading="lazy">
+                                </div>
+                                <div class="related-site-info">
+                                    <h4 th:text="${related.name}">Site Name</h4>
+                                    <p th:text="${related.ancientName}">Ancient Name</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (same as layout) -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tunisia Roman Ruins</h3>
+                    <p>Exploring the magnificent Roman archaeological heritage of Tunisia</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a th:href="@{/}">Home</a></li>
+                        <li><a th:href="@{/timeline}">Timeline</a></li>
+                        <li><a th:href="@{/about}">About</a></li>
+                        <li><a th:href="@{/attribution}">Attribution</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="attribution-notice">
+                    <p>
+                        <strong>Content Attribution:</strong> Historical information from 
+                        <a href="https://en.wikipedia.org/wiki/History_of_Roman-era_Tunisia" target="_blank" rel="noopener">Wikipedia</a> 
+                        (CC BY-SA 3.0). Images from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>.
+                    </p>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2025 Tunisia Roman Ruins Educational Project</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/animations.js}"></script>
+    <script th:src="@{/js/gallery.js}"></script>
+</body>
+</html>

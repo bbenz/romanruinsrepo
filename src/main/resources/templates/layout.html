@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - Tunisia Roman Ruins' : 'Tunisia Roman Ruins'}">Tunisia Roman Ruins</title>
+    <meta name="description" th:content="${description != null ? description : 'Explore the magnificent Roman archaeological sites of Tunisia, from Carthage to El Djem'}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/animations.css}">
+    <link rel="stylesheet" th:if="${pageStyle}" th:href="@{'/css/' + ${pageStyle} + '.css'}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a th:href="@{/}" class="logo">
+                        <span class="logo-icon">🏛️</span>
+                        <span class="logo-text">Tunisia Roman Ruins</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a th:href="@{/}" th:classappend="${#httpServletRequest.requestURI == '/' ? 'active' : ''}">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Sites <span class="arrow">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a th:href="@{/site/carthage}">Carthage</a></li>
+                            <li><a th:href="@{/site/dougga}">Dougga</a></li>
+                            <li><a th:href="@{/site/eldjem}">El Djem</a></li>
+                            <li><a th:href="@{/site/bullaregia}">Bulla Regia</a></li>
+                            <li><a th:href="@{/site/chemtou}">Chemtou</a></li>
+                            <li><a th:href="@{/site/thurbomajus}">Thuburbo Majus</a></li>
+                            <li><a th:href="@{/site/sbeitla}">Sbeitla</a></li>
+                            <li><a th:href="@{/site/makthar}">Makthar</a></li>
+                            <li><a th:href="@{/site/uthina}">Uthina</a></li>
+                            <li><a th:href="@{/site/utica}">Utica</a></li>
+                            <li><a th:href="@{/site/hadrumetum}">Hadrumetum</a></li>
+                            <li><a th:href="@{/site/gigthis}">Gigthis</a></li>
+                        </ul>
+                    </li>
+                    <li><a th:href="@{/timeline}" th:classappend="${#httpServletRequest.requestURI == '/timeline' ? 'active' : ''}">Timeline</a></li>
+                    <li><a th:href="@{/about}" th:classappend="${#httpServletRequest.requestURI == '/about' ? 'active' : ''}">About</a></li>
+                    <li><a th:href="@{/attribution}" th:classappend="${#httpServletRequest.requestURI == '/attribution' ? 'active' : ''}">Attribution</a></li>
+                </ul>
+                <div class="search-box">
+                    <form th:action="@{/sites/search}" method="get">
+                        <input type="search" name="q" placeholder="Search sites..." aria-label="Search">
+                        <button type="submit" aria-label="Search">🔍</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main th:fragment="content">
+        <!-- Content will be inserted here by specific pages -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tunisia Roman Ruins</h3>
+                    <p>Exploring the magnificent Roman archaeological heritage of Tunisia</p>
+                    <p class="footer-tagline">🏛️ From Carthage to the Sahara 🏛️</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a th:href="@{/}">Home</a></li>
+                        <li><a th:href="@{/timeline}">Timeline</a></li>
+                        <li><a th:href="@{/about}">About</a></li>
+                        <li><a th:href="@{/attribution}">Attribution</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>UNESCO Sites</h4>
+                    <ul>
+                        <li><a th:href="@{/site/carthage}">Carthage</a></li>
+                        <li><a th:href="@{/site/dougga}">Dougga</a></li>
+                        <li><a th:href="@{/site/eldjem}">El Djem</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/History_of_Roman-era_Tunisia" target="_blank" rel="noopener">Wikipedia Source</a></li>
+                        <li><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="attribution-notice">
+                    <p>
+                        <strong>Content Attribution:</strong> Historical information sourced from 
+                        <a href="https://en.wikipedia.org/wiki/History_of_Roman-era_Tunisia" target="_blank" rel="noopener">Wikipedia</a> 
+                        (CC BY-SA 3.0). Images from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> 
+                        (Public Domain / CC licenses). See <a th:href="@{/attribution}">full attribution</a>.
+                    </p>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2025 Tunisia Roman Ruins Educational Project | Built with Spring Boot & Thymeleaf</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/animations.js}"></script>
+    <script th:if="${pageScript}" th:src="@{'/js/' + ${pageScript} + '.js'}"></script>
+</body>
+</html>

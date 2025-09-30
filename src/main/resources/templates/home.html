@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Tunisia Roman Ruins</title>
+    <meta name="description" content="Explore the magnificent Roman archaeological sites of Tunisia, from Carthage to El Djem">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/animations.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght=400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a th:href="@{/}" class="logo">
+                        <span class="logo-icon">🏛️</span>
+                        <span class="logo-text">Tunisia Roman Ruins</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a th:href="@{/}" class="active">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Sites <span class="arrow">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a th:href="@{/site/carthage}">Carthage</a></li>
+                            <li><a th:href="@{/site/dougga}">Dougga</a></li>
+                            <li><a th:href="@{/site/eldjem}">El Djem</a></li>
+                            <li><a th:href="@{/site/bullaregia}">Bulla Regia</a></li>
+                            <li><a th:href="@{/site/chemtou}">Chemtou</a></li>
+                            <li><a th:href="@{/site/thurbomajus}">Thuburbo Majus</a></li>
+                            <li><a th:href="@{/site/sbeitla}">Sbeitla</a></li>
+                            <li><a th:href="@{/site/makthar}">Makthar</a></li>
+                            <li><a th:href="@{/site/uthina}">Uthina</a></li>
+                            <li><a th:href="@{/site/utica}">Utica</a></li>
+                            <li><a th:href="@{/site/hadrumetum}">Hadrumetum</a></li>
+                            <li><a th:href="@{/site/gigthis}">Gigthis</a></li>
+                        </ul>
+                    </li>
+                    <li><a th:href="@{/timeline}">Timeline</a></li>
+                    <li><a th:href="@{/about}">About</a></li>
+                    <li><a th:href="@{/attribution}">Attribution</a></li>
+                </ul>
+                <div class="search-box">
+                    <form th:action="@{/sites/search}" method="get">
+                        <input type="search" name="q" placeholder="Search sites...">
+                        <button type="submit">🔍</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">Roman Ruins of Tunisia</h1>
+            <p class="hero-subtitle">Discover the magnificent archaeological treasures of Africa Proconsularis</p>
+            <p class="hero-period">146 BC - 698 AD</p>
+            <a href="#sites" class="hero-button">Explore Sites</a>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll Down</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="introduction">
+        <div class="container">
+            <div class="intro-content fade-in-up">
+                <h2>Africa Proconsularis: Rome's Jewel of North Africa</h2>
+                <p class="lead">
+                    After the destruction of Carthage in 146 BC, the Romans transformed Tunisia into one of the 
+                    wealthiest provinces of their empire. Known as <strong>Africa Proconsularis</strong>, this region 
+                    became the breadbasket of Rome, exporting grain, olive oil, and wine across the Mediterranean.
+                </p>
+                <p>
+                    The province flourished for over 500 years, leaving behind spectacular ruins that rival 
+                    any in the Roman world. From the massive amphitheater at El Djem to the perfectly preserved 
+                    town of Dougga, Tunisia offers an unparalleled window into Roman provincial life.
+                </p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card fade-in-up" style="animation-delay: 0.1s">
+                    <div class="stat-icon">🏛️</div>
+                    <div class="stat-number" th:text="${totalSites}">12</div>
+                    <div class="stat-label">Major Sites</div>
+                </div>
+                <div class="stat-card fade-in-up" style="animation-delay: 0.2s">
+                    <div class="stat-icon">🌟</div>
+                    <div class="stat-number" th:text="${unescoCount}">3</div>
+                    <div class="stat-label">UNESCO Sites</div>
+                </div>
+                <div class="stat-card fade-in-up" style="animation-delay: 0.3s">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number">850+</div>
+                    <div class="stat-label">Years of Roman Rule</div>
+                </div>
+                <div class="stat-card fade-in-up" style="animation-delay: 0.4s">
+                    <div class="stat-icon">🗺️</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Roman Provinces</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sites Grid -->
+    <section id="sites" class="sites-section">
+        <div class="container">
+            <h2 class="section-title">Explore the Sites</h2>
+            <p class="section-subtitle">Journey through Tunisia's remarkable Roman heritage</p>
+            
+            <div class="sites-grid">
+                <div th:each="site, iterStat : ${sites}" class="site-card fade-in-up" th:attr="data-delay=${iterStat.index * 0.1}">
+                    <a th:href="@{/site/{id}(id=${site.id})}" class="site-link">
+                        <div class="site-image">
+                            <img th:src="${site.imageUrls[0]}" 
+                                 th:alt="${site.name}" 
+                                 loading="lazy">
+                            <div class="site-overlay">
+                                <span class="view-details">View Details →</span>
+                            </div>
+                            <span th:if="${site.unescoSite}" class="unesco-badge" title="UNESCO World Heritage Site">🌟 UNESCO</span>
+                        </div>
+                        <div class="site-info">
+                            <h3 class="site-name" th:text="${site.name}">Site Name</h3>
+                            <p class="site-ancient-name" th:text="${site.ancientName}">Ancient Name</p>
+                            <p class="site-description" th:text="${site.description}">Description</p>
+                            <div class="site-meta">
+                                <span class="site-period" th:text="${site.period.displayName}">Period</span>
+                                <span class="site-province" th:text="${site.province.displayName}">Province</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Did You Know Section -->
+    <section class="did-you-know">
+        <div class="container">
+            <h2 class="section-title">Did You Know?</h2>
+            <div class="facts-grid">
+                <div class="fact-card fade-in-up">
+                    <div class="fact-icon">🏟️</div>
+                    <h3>World's Third Largest Amphitheater</h3>
+                    <p>The amphitheater at El Djem could hold 35,000 spectators, making it the third largest in the Roman world after Rome's Colosseum and the amphitheater at Capua.</p>
+                </div>
+                <div class="fact-card fade-in-up" style="animation-delay: 0.1s">
+                    <div class="fact-icon">💎</div>
+                    <h3>Imperial Yellow Marble</h3>
+                    <p>Chemtou's quarries produced the prized Numidian yellow marble (marmor numidicum) that was used in prestigious buildings throughout the Roman Empire, including in Rome itself.</p>
+                </div>
+                <div class="fact-card fade-in-up" style="animation-delay: 0.2s">
+                    <div class="fact-icon">🏘️</div>
+                    <h3>Underground Living</h3>
+                    <p>Bulla Regia features unique underground villas built to escape the summer heat—an architectural innovation found nowhere else in the Roman world.</p>
+                </div>
+                <div class="fact-card fade-in-up" style="animation-delay: 0.3s">
+                    <div class="fact-icon">✍️</div>
+                    <h3>Birthplace of Great Thinkers</h3>
+                    <p>Roman Tunisia produced influential figures including the writer Apuleius, theologian Tertullian, and St. Augustine of Hippo, one of Christianity's most important philosophers.</p>
+                </div>
+                <div class="fact-card fade-in-up" style="animation-delay: 0.4s">
+                    <div class="fact-icon">🌾</div>
+                    <h3>Breadbasket of Rome</h3>
+                    <p>Tunisia's grain production was so crucial that it fed Rome for eight months of the year. The province's olive oil was also exported throughout the Mediterranean.</p>
+                </div>
+                <div class="fact-card fade-in-up" style="animation-delay: 0.5s">
+                    <div class="fact-icon">🎭</div>
+                    <h3>Best Preserved Town</h3>
+                    <p>Dougga (ancient Thugga) is considered the best-preserved small Roman town in North Africa, earning UNESCO World Heritage status in 1997.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Journey Through History</h2>
+                <p>Explore the complete timeline of Roman rule in Tunisia</p>
+                <a th:href="@{/timeline}" class="cta-button">View Timeline</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tunisia Roman Ruins</h3>
+                    <p>Exploring the magnificent Roman archaeological heritage of Tunisia</p>
+                    <p class="footer-tagline">🏛️ From Carthage to the Sahara 🏛️</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a th:href="@{/}">Home</a></li>
+                        <li><a th:href="@{/timeline}">Timeline</a></li>
+                        <li><a th:href="@{/about}">About</a></li>
+                        <li><a th:href="@{/attribution}">Attribution</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>UNESCO Sites</h4>
+                    <ul>
+                        <li><a th:href="@{/site/carthage}">Carthage</a></li>
+                        <li><a th:href="@{/site/dougga}">Dougga</a></li>
+                        <li><a th:href="@{/site/eldjem}">El Djem</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/History_of_Roman-era_Tunisia" target="_blank" rel="noopener">Wikipedia Source</a></li>
+                        <li><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="attribution-notice">
+                    <p>
+                        <strong>Content Attribution:</strong> Historical information sourced from 
+                        <a href="https://en.wikipedia.org/wiki/History_of_Roman-era_Tunisia" target="_blank" rel="noopener">Wikipedia</a> 
+                        (CC BY-SA 3.0). Images from <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> 
+                        (Public Domain / CC licenses). See <a th:href="@{/attribution}">full attribution</a>.
+                    </p>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2025 Tunisia Roman Ruins Educational Project | Built with Spring Boot & Thymeleaf</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/animations.js}"></script>
+</body>
+</html>

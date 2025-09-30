@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline - Tunisia Roman Ruins</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/timeline.css}">
+    <link rel="stylesheet" th:href="@{/css/animations.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a th:href="@{/}" class="logo">
+                        <span class="logo-icon">🏛️</span>
+                        <span class="logo-text">Tunisia Roman Ruins</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Sites <span class="arrow">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a th:href="@{/site/carthage}">Carthage</a></li>
+                            <li><a th:href="@{/site/dougga}">Dougga</a></li>
+                            <li><a th:href="@{/site/eldjem}">El Djem</a></li>
+                        </ul>
+                    </li>
+                    <li><a th:href="@{/timeline}" class="active">Timeline</a></li>
+                    <li><a th:href="@{/about}">About</a></li>
+                    <li><a th:href="@{/attribution}">Attribution</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="timeline-page">
+        <div class="container">
+            <div class="timeline-header fade-in">
+                <h1>Timeline of Roman Tunisia</h1>
+                <p class="timeline-subtitle">From the fall of Carthage to the Arab conquest</p>
+                <p class="timeline-period">146 BC - 698 AD</p>
+            </div>
+
+            <div class="timeline">
+                <!-- Punic Wars & Foundation -->
+                <div class="timeline-item left fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">146 BC</span>
+                        <h3>Fall of Carthage & Province of Africa</h3>
+                        <p>
+                            After the Third Punic War, Rome destroys Carthage and establishes the province of Africa. 
+                            Utica becomes the provincial capital. The Romans initially control only the coastal areas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Julius Caesar -->
+                <div class="timeline-item right fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">46 BC</span>
+                        <h3>Caesar's Reforms</h3>
+                        <p>
+                            Julius Caesar defeats Pompey's forces in Africa and annexes Numidia. He plans to rebuild 
+                            Carthage as a Roman colony. Utica's prominence is challenged.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Augustus & Refoundation -->
+                <div class="timeline-item left fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">27 BC</span>
+                        <h3>Augustan Age & Refoundation of Carthage</h3>
+                        <p>
+                            Augustus refounds Carthage as Colonia Iulia Concordia Carthago. The city becomes the capital 
+                            of Africa Proconsularis and grows rapidly to become one of the empire's greatest cities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hadrian -->
+                <div class="timeline-item right fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">117-138 AD</span>
+                        <h3>Reign of Hadrian</h3>
+                        <p>
+                            Major urbanization and construction period. Many Tunisian cities receive municipal charters. 
+                            Hadrian visits the province, prompting building programs in numerous cities including Thuburbo Majus.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Antonine Period -->
+                <div class="timeline-item left fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">138-192 AD</span>
+                        <h3>Antonine Dynasty</h3>
+                        <p>
+                            Golden age of Roman Africa. Construction of the massive Antonine Baths in Carthage. 
+                            The province reaches peak prosperity as the breadbasket of Rome.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Septimius Severus -->
+                <div class="timeline-item right fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">193-211 AD</span>
+                        <h3>Septimius Severus</h3>
+                        <p>
+                            First African-born Roman emperor from Leptis Magna (modern Libya). His reign brings 
+                            great prestige to North Africa. Extensive building programs, including at Dougga.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Third Century -->
+                <div class="timeline-item left fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">238-284 AD</span>
+                        <h3>Third Century & High Empire Peak</h3>
+                        <p>
+                            Despite empire-wide crisis, Africa Proconsularis remains prosperous. Construction of 
+                            El Djem amphitheater (c. 238 AD). Gordian I proclaimed emperor at Thysdrus. 
+                            Province divided into Africa Proconsularis and Byzacena.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Christianity -->
+                <div class="timeline-item right fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">200-400 AD</span>
+                        <h3>Rise of Christianity</h3>
+                        <p>
+                            Roman Africa becomes a major center of early Christianity. Key figures include Tertullian, 
+                            St. Cyprian, and St. Augustine. Carthage hosts important church councils. Christian 
+                            basilicas built throughout the province.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Late Empire -->
+                <div class="timeline-item left fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">284-395 AD</span>
+                        <h3>Late Roman Empire</h3>
+                        <p>
+                            Administrative reforms under Diocletian and Constantine. Africa divided into multiple 
+                            provinces. Continued prosperity despite pressures on other frontiers.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Vandal Conquest -->
+                <div class="timeline-item right fade-in-up">
+                    <div class="timeline-marker crisis"></div>
+                    <div class="timeline-content crisis">
+                        <span class="timeline-date">439 AD</span>
+                        <h3>Vandal Conquest</h3>
+                        <p>
+                            Germanic Vandals under King Gaiseric capture Carthage, ending Roman control. 
+                            The Vandal Kingdom rules for nearly a century, maintaining Roman infrastructure 
+                            but persecuting Catholic Christians.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Byzantine Reconquest -->
+                <div class="timeline-item left fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">533-534 AD</span>
+                        <h3>Byzantine Reconquest</h3>
+                        <p>
+                            Emperor Justinian's general Belisarius defeats the Vandals and restores Roman control. 
+                            The province becomes part of the Byzantine Empire. Fortifications and churches built, 
+                            including at Sbeitla.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Byzantine Period -->
+                <div class="timeline-item right fade-in-up">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">534-698 AD</span>
+                        <h3>Byzantine Period</h3>
+                        <p>
+                            Tunisia remains under Byzantine control for over 150 years. Gradual decline of urban 
+                            centers. Berber kingdoms reassert independence in interior regions. 
+                            Carthage remains an important Mediterranean port.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Arab Conquest -->
+                <div class="timeline-item left fade-in-up">
+                    <div class="timeline-marker crisis"></div>
+                    <div class="timeline-content crisis">
+                        <span class="timeline-date">698 AD</span>
+                        <h3>Arab Conquest & End of Roman Rule</h3>
+                        <p>
+                            Arab forces capture Carthage, ending over 800 years of Greco-Roman civilization in Tunisia. 
+                            The Byzantine Exarchate of Africa falls. Tunisia becomes part of the Islamic Umayyad Caliphate. 
+                            A new era begins, but Roman ruins remain as testament to a glorious past.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tunisia Roman Ruins</h3>
+                    <p>Exploring the magnificent Roman archaeological heritage of Tunisia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 Tunisia Roman Ruins Educational Project</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/animations.js}"></script>
+</body>
+</html>

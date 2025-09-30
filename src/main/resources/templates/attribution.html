@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attribution - Tunisia Roman Ruins</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/animations.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a th:href="@{/}" class="logo">
+                        <span class="logo-icon">🏛️</span>
+                        <span class="logo-text">Tunisia Roman Ruins</span>
+                    </a>
+                </div>
+                <button class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a th:href="@{/}">Home</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Sites <span class="arrow">▼</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a th:href="@{/site/carthage}">Carthage</a></li>
+                            <li><a th:href="@{/site/dougga}">Dougga</a></li>
+                            <li><a th:href="@{/site/eldjem}">El Djem</a></li>
+                        </ul>
+                    </li>
+                    <li><a th:href="@{/timeline}">Timeline</a></li>
+                    <li><a th:href="@{/about}">About</a></li>
+                    <li><a th:href="@{/attribution}" class="active">Attribution</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+            <div class="attribution-content fade-in-up">
+                <h1>Content Attribution</h1>
+                
+                <section>
+                    <h2>About This Page</h2>
+                    <p>
+                        This website is an educational project that uses publicly available content to showcase the Roman 
+                        archaeological heritage of Tunisia. We are committed to proper attribution and respect for copyright 
+                        and licensing requirements. All content used on this site is either in the public domain or used 
+                        under Creative Commons licenses.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Historical Information</h2>
+                    <div class="attribution-box">
+                        <h3>Wikipedia</h3>
+                        <p>
+                            All historical information, site descriptions, and contextual content are sourced from Wikipedia, 
+                            specifically from the article:
+                        </p>
+                        <p class="attribution-link">
+                            <a href="https://en.wikipedia.org/wiki/History_of_Roman-era_Tunisia" target="_blank" rel="noopener">
+                                History of Roman-era Tunisia
+                            </a>
+                        </p>
+                        <p>
+                            <strong>License:</strong> Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+                        </p>
+                        <p>
+                            <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">
+                                View License Details
+                            </a>
+                        </p>
+                        <p class="attribution-note">
+                            This means you are free to share and adapt the content, even for commercial purposes, 
+                            as long as you provide appropriate attribution and share under the same license.
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Image Attribution</h2>
+                    <div class="attribution-box">
+                        <h3>Wikimedia Commons</h3>
+                        <p>
+                            All images used on this website are sourced from Wikimedia Commons, a database of freely 
+                            usable media files. These images are either in the public domain or licensed under Creative 
+                            Commons licenses that permit reuse.
+                        </p>
+                        <p class="attribution-link">
+                            <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">
+                                Visit Wikimedia Commons
+                            </a>
+                        </p>
+                    </div>
+
+                    <h3>Individual Image Credits</h3>
+                    <p>Below is a complete list of all images used on this website with full attribution:</p>
+                    
+                    <div class="images-attribution-list">
+                        <div th:each="attr, iterStat : ${attributions}" class="image-attribution-item fade-in-up" th:attr="data-delay=${iterStat.index * 0.05}">
+                            <div class="attribution-image">
+                                <img th:src="${attr.imageUrl}" th:alt="${attr.title}" loading="lazy">
+                            </div>
+                            <div class="attribution-details">
+                                <h4 th:text="${attr.title}">Image Title</h4>
+                                <p><strong>Author:</strong> <span th:text="${attr.author}">Author</span></p>
+                                <p><strong>License:</strong> <span th:text="${attr.license}">License</span></p>
+                                <p>
+                                    <strong>Source:</strong> 
+                                    <a th:href="${attr.sourceUrl}" target="_blank" rel="noopener">Wikimedia Commons</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Creative Commons Licenses</h2>
+                    <div class="attribution-box">
+                        <h3>Understanding Creative Commons</h3>
+                        <p>
+                            Creative Commons licenses allow creators to communicate which rights they reserve and which 
+                            rights they waive for the benefit of recipients or other creators. This website uses content 
+                            under the following Creative Commons licenses:
+                        </p>
+                        <ul>
+                            <li>
+                                <strong>CC BY-SA 3.0:</strong> Attribution-ShareAlike - You may share and adapt the material 
+                                with proper attribution and must distribute your contributions under the same license.
+                            </li>
+                            <li>
+                                <strong>CC BY-SA 4.0:</strong> Similar to 3.0 but with updated legal language.
+                            </li>
+                            <li>
+                                <strong>Public Domain:</strong> Content free from copyright restrictions.
+                            </li>
+                        </ul>
+                        <p>
+                            Learn more at: <a href="https://creativecommons.org/licenses/" target="_blank" rel="noopener">
+                                Creative Commons Licenses
+                            </a>
+                        </p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Technology & Code</h2>
+                    <div class="attribution-box">
+                        <h3>Software Stack</h3>
+                        <p>This website is built using open-source technologies:</p>
+                        <ul>
+                            <li><strong>Spring Boot</strong> - Apache License 2.0</li>
+                            <li><strong>Thymeleaf</strong> - Apache License 2.0</li>
+                            <li><strong>Java</strong> - GNU General Public License</li>
+                            <li><strong>Maven</strong> - Apache License 2.0</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Reusing This Content</h2>
+                    <p>
+                        If you wish to reuse content from this website:
+                    </p>
+                    <ol>
+                        <li>Check the specific license for each piece of content</li>
+                        <li>Provide proper attribution to the original creators</li>
+                        <li>Include links to the original sources when possible</li>
+                        <li>Respect the terms of the Creative Commons licenses</li>
+                        <li>If adapting content, share your work under the same license (for CC BY-SA content)</li>
+                    </ol>
+                </section>
+
+                <section>
+                    <h2>Disclaimer</h2>
+                    <p>
+                        While we make every effort to ensure accurate attribution and proper licensing, if you believe 
+                        any content on this website infringes your copyright or has been improperly attributed, please 
+                        contact us so we can address the issue promptly.
+                    </p>
+                    <p>
+                        This is a non-commercial educational project created to promote awareness and appreciation of 
+                        Tunisia's Roman archaeological heritage.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Acknowledgments</h2>
+                    <p>
+                        We gratefully acknowledge:
+                    </p>
+                    <ul>
+                        <li>The countless Wikipedia contributors who have compiled and verified historical information</li>
+                        <li>The photographers and Wikimedia Commons contributors who have made their images freely available</li>
+                        <li>UNESCO for its work in preserving world heritage sites</li>
+                        <li>The people of Tunisia for preserving these magnificent ruins</li>
+                        <li>The academic community for their ongoing research into Roman North Africa</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tunisia Roman Ruins</h3>
+                    <p>Exploring the magnificent Roman archaeological heritage of Tunisia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2025 Tunisia Roman Ruins Educational Project</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/animations.js}"></script>
+</body>
+</html>
